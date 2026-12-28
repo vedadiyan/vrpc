@@ -28,8 +28,8 @@ github.com/toon-format/toon-go v1.0.1 h1:DKeh/TlHh6EmYHPcQW3ovQKZXF1zrM0lSjG6cVO
 github.com/toon-format/toon-go v1.0.1/go.mod h1:j/BOnpF2ihnz4lELs99h9mwGJBx/zdleOUCnLLRPCsc=
 github.com/vedadiyan/automapper v1.1.0 h1:I7tC8I8cN2HcCxdvAx3HAC2RVJ0Aps/3GcdXU07pWoc=
 github.com/vedadiyan/automapper v1.1.0/go.mod h1:2mL/wNa7Sj5SY+sNr14IM1dHnsj4eFrf+7P+qbX+7Vc=
-github.com/vedadiyan/protolizer v1.1.0 h1:2j21fIxVgA7IbhkF+vht+Vtsg7Dd4JTficvOP7yWofc=
-github.com/vedadiyan/protolizer v1.1.0/go.mod h1:f4/d5Z3f+yclBHhtuiwjI3znAyrQtL1BnB86EfxsP9s=
+github.com/vedadiyan/protolizer v1.3.0 h1:FM76nyaJpg4JwngQVxYRyP60IK72tAVL5f9Bf1JWOHo=
+github.com/vedadiyan/protolizer v1.3.0/go.mod h1:H1EhoAqPkR14mqiP4+ImIYeJgd0dBmBzJ6t2nAnvNuM=
 github.com/vedadiyan/vapor v1.1.0 h1:LzB8DnqOJA/LTEj7kxAVvNa2VGnMPBKQVII+ldO0070=
 github.com/vedadiyan/vapor v1.1.0/go.mod h1:+GgffrsMCIAhBdfxY7brKNexAYvsAwj+UHh9bCTCwO0=
 github.com/vedadiyan/vedio v1.1.0 h1:HIAlZvooAHQBPfgSY5K/P0o34ieZ0mTbrij5wZ0qpCw=

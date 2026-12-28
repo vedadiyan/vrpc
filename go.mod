@@ -8,7 +8,7 @@ require (
 	github.com/nats-io/nats.go v1.55.0
 	github.com/toon-format/toon-go v1.0.1
 	github.com/vedadiyan/automapper v1.1.0
-	github.com/vedadiyan/protolizer v1.1.0
+	github.com/vedadiyan/protolizer v1.3.0
 	github.com/vedadiyan/vapor v1.1.0
 	github.com/vedadiyan/vedio v1.1.0
 	google.golang.org/grpc v1.86.0
