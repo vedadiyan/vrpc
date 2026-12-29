@@ -54,7 +54,7 @@ func TestTransports(t *testing.T) {
 	})); err != nil {
 		t.Fatal(err)
 	}
-	if err := vrpc.RegisterHandler[staticcodec.SimplePerson, staticcodec.SimplePerson]("birthday", "/people/:name"); err != nil {
+	if err := vrpc.RegisterHandler[staticcodec.SimplePerson, staticcodec.SimplePerson]("birthday", "/people/birthday"); err != nil {
 		t.Fatal(err)
 	}
 
@@ -77,7 +77,7 @@ func TestTransports(t *testing.T) {
 		call   func() (string, error)
 	}{
 		{"http", vaporhttp.New(), httpAddr, func() (string, error) {
-			res, err := http.Post("http://"+httpAddr+"/people/ann", "application/json", strings.NewReader(`{"age":41}`))
+			res, err := http.Post("http://"+httpAddr+"/people/birthday", "application/json", strings.NewReader(`{"name":"ann","age":41}`))
 			if err != nil {
 				return "", err
 			}
@@ -94,7 +94,7 @@ func TestTransports(t *testing.T) {
 				return "", err
 			}
 			defer client.Close()
-			msg, err := client.Request("people.ann", []byte(`{"age":41}`), 2*time.Second)
+			msg, err := client.Request("people.birthday", []byte(`{"name":"ann","age":41}`), 2*time.Second)
 			if err != nil {
 				return "", err
 			}
@@ -106,7 +106,7 @@ func TestTransports(t *testing.T) {
 				return "", err
 			}
 			defer client.Close()
-			if err := client.WriteJSON(vaporws.Request{Subject: "/people/ann", Content: []byte(`{"age":41}`)}); err != nil {
+			if err := client.WriteJSON(vaporws.Request{Subject: "/people/birthday", Content: []byte(`{"name":"ann","age":41}`)}); err != nil {
 				return "", err
 			}
 			res := vaporws.Response{}
@@ -121,14 +121,14 @@ func TestTransports(t *testing.T) {
 				return "", err
 			}
 			defer client.Close()
-			in, err := vrpc.Encode(vrpc.MimeTypeApplicationProtobuf, &staticcodec.SimplePerson{Age: 41})
+			in, err := vrpc.Encode(vrpc.MimeTypeApplicationProtobuf, &staticcodec.SimplePerson{Name: "ann", Age: 41})
 			if err != nil {
 				return "", err
 			}
 			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 			defer cancel()
 			out := []byte{}
-			if err := client.Invoke(ctx, "/people/ann", &in, &out, grpc.ForceCodec(rawCodec{})); err != nil {
+			if err := client.Invoke(ctx, "/people/birthday", &in, &out, grpc.ForceCodec(rawCodec{})); err != nil {
 				return "", err
 			}
 			person := &staticcodec.SimplePerson{}
@@ -182,7 +182,7 @@ func Example() {
 
 	if err := vrpc.RegisterHandler[GetUserRequest, User](
 		"get-user",
-		"GET /users/:id",
+		"POST /users/get",
 		vrpc.WithErrorCode("not_found", 404),
 	); err != nil {
 		log.Fatal(err)
@@ -198,7 +198,7 @@ func Example() {
 	defer server.Shutdown()
 
 	for _, id := range []int{42, 7} {
-		res, err := http.Get(fmt.Sprintf("http://127.0.0.1:18091/users/%d", id))
+		res, err := http.Post("http://127.0.0.1:18091/users/get", "application/json", strings.NewReader(fmt.Sprintf(`{"id":%d}`, id)))
 		if err != nil {
 			log.Fatal(err)
 		}

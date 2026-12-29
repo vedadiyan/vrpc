@@ -22,7 +22,6 @@ type (
 	fakeRequest struct {
 		vapor.Request
 		headers vapor.KeyValue
-		params  vapor.ParamStore
 		content io.Reader
 	}
 
@@ -64,9 +63,8 @@ func (r fakeRequest) Content() io.ReadCloser { return io.NopCloser(r.content) }
 func (r fakeRequest) Context() context.Context {
 	return context.WithValue(context.Background(), tenantKey{}, "acme")
 }
-func (r fakeRequest) Headers() vapor.KeyValue  { return r.headers }
-func (r fakeRequest) Params() vapor.ParamStore { return r.params }
-func (r fakeRequest) ID() string               { return "1" }
+func (r fakeRequest) Headers() vapor.KeyValue { return r.headers }
+func (r fakeRequest) ID() string              { return "1" }
 
 func (r failingReader) Read([]byte) (int, error) { return 0, r.err }
 
@@ -157,44 +155,6 @@ func TestSeveralMethodsOfOneService(t *testing.T) {
 	}
 	if handlers["/other"] != nil {
 		t.Error("rejected handler was registered")
-	}
-}
-
-func TestParams(t *testing.T) {
-	type request struct {
-		Key     string `json:"id"`
-		ID      string
-		Count   int8
-		Size    uint8
-		Ratio   *float32
-		Enabled bool
-		Tags    []string
-		hidden  string
-	}
-	registerService(t, "params", func(in request) (request, error) {
-		if in.hidden != "" {
-			t.Error("unexported field was set")
-		}
-		return in, nil
-	})
-	if err := RegisterHandler[request, request]("params", "/params"); err != nil {
-		t.Fatal(err)
-	}
-	fn := bind(t)["/params"]
-
-	res := fn(fakeRequest{
-		params:  vapor.ParamStore{"id": "7", "count": "-3", "size": "4", "ratio": "0.5", "enabled": "true", "hidden": "x", "unknown": "x"},
-		content: strings.NewReader(`{"id":"from body","Tags":["a"]}`),
-	})
-	if want := `{"id":"7","ID":"","Count":-3,"Size":4,"Ratio":0.5,"Enabled":true,"Tags":["a"]}`; string(res.Content()) != want {
-		t.Fatalf("content = %s, want %s", res.Content(), want)
-	}
-
-	for name, value := range map[string]string{"count": "300", "size": "-1", "ratio": "x", "enabled": "x", "tags": "x"} {
-		res := fn(fakeRequest{params: vapor.ParamStore{name: value}, content: strings.NewReader("")})
-		if res.Status() != 400 || !strings.Contains(string(res.Content()), name) {
-			t.Errorf("%s = %q: status = %d, content = %s", name, value, res.Status(), res.Content())
-		}
 	}
 }
 
