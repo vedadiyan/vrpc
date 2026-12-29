@@ -171,9 +171,6 @@ func createGenerator[T any](fullServiceName string, px Proxy, handlerOptions *ha
 					return fail(r, fullServiceName, handlerOptions, err)
 				}
 			}
-			if err := setParams(r.Params(), req.Elem()); err != nil {
-				return fail(r, fullServiceName, handlerOptions, err)
-			}
 
 			res, err := px(r.Context(), req.Interface())
 			if err != nil {
