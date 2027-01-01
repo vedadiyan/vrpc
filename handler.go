@@ -56,7 +56,7 @@ const (
 
 // WithMethod distinguishes several handlers of the same service. It becomes part
 // of the full service name, but does not change the pattern: use a pattern such as
-// "GET /users/:id" to accept only one method.
+// "POST /users/get" to accept only one method.
 func WithMethod(method string) HandlerOption {
 	return func(ho *handlerOptions) {
 		ho.method = method
@@ -100,9 +100,9 @@ func WithServerStreaming() HandlerOption {
 // RegisterHandler registers a handler that calls the service with the given name
 // for requests that match pattern. Bind adds it to a server.
 //
-// T is the type of the request body and R the type of the response body. The
-// parameters of the pattern are copied to the fields of T with the same name. A
-// service that returns a nil pointer is answered with status 204.
+// T is the type of the request body and R the type of the response body. The body is
+// the whole request: parameters of the pattern are not copied to T. A service that
+// returns a nil pointer is answered with status 204.
 //
 // The service must already be registered in the vedio container. RegisterHandler
 // returns an error if it cannot be called with T, does not return R, or already

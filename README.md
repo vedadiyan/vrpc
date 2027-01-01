@@ -32,7 +32,7 @@ You register a function in the [vedio](https://github.com/vedadiyan/vedio) conta
 
         err = vrpc.RegisterHandler[GetUserRequest, User](
             "get-user",
-            "GET /users/:id",
+            "POST /users/get",
             vrpc.WithErrorCode("not_found", 404),
         )
         if err != nil {
@@ -77,16 +77,25 @@ A service that returns a nil pointer and no error is answered with status 204.
 
 `WithMethod` gives each handler of a service its own name:
 
-    vrpc.RegisterHandler[In, Out]("users", "GET /users/:id", vrpc.WithMethod("GET"))
-    vrpc.RegisterHandler[In, Out]("users", "PUT /users/:id", vrpc.WithMethod("PUT"))
+    vrpc.RegisterHandler[In, Out]("users", "POST /users/get", vrpc.WithMethod("get"))
+    vrpc.RegisterHandler[In, Out]("users", "POST /users/admin/get", vrpc.WithMethod("admin"))
 
 The method in the pattern decides which requests are accepted.
 
-## Parameters
+## Path and query string
 
-Parameters of the pattern are copied to the fields of the request with the same JSON name or Go name, ignoring case. They replace values from the body. Strings, numbers, booleans and pointers to them are supported. A value that does not fit is answered with status 400.
+The body is the whole request. vRPC does not copy parameters of the pattern or values of the query string to it. They are in the request of Vapor, where whoever creates the server can read them with `Params` and `QueryString`.
 
-Query strings are not copied to the request.
+If a service needs such a value, pass it on in the context with middleware:
+
+    func WithUser(next vapor.Handler) vapor.Handler {
+        return func(r vapor.Request) vapor.Response {
+            ctx := context.WithValue(r.Context(), userKey{}, r.Params()["id"])
+            return next(vapor.WithRequestContext(r, ctx))
+        }
+    }
+
+    server := vapor.Use(http.New(), WithUser)
 
 ## Content types
 
@@ -103,7 +112,7 @@ Query strings are not copied to the request.
 | Cause | Status |
 |---|---|
 | The error has a pattern set with `WithErrorCode` | The given status, with the message of the error |
-| The body or a parameter is invalid | 400 |
+| The body is invalid | 400 |
 | `Accept` allows no supported format | 406 |
 | The body is larger than the server allows | 413 |
 | The content type is not supported | 415 |

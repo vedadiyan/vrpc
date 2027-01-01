@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- **Breaking:** parameters of a pattern are no longer copied to the request. The body is the whole request. Read them from the request of Vapor.
+
 ## 1.0.0 - 2026-12-27
 
 ### Added

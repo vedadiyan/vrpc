@@ -8,10 +8,10 @@ The roadmap shows direction, not dates. To suggest a change, open an issue.
 
 ## Later
 
-- Copying query strings to requests
 - Registries that are not global
 
 ## Not planned
 
 - Streaming, until Vapor supports it
 - Client libraries
+- Copying the path or the query string to requests

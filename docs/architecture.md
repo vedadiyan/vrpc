@@ -16,7 +16,6 @@ vRPC connects four libraries and adds as little as possible itself:
 | `handler.go` | Registration and the steps of a request |
 | `proxy.go` | Calls a service with reflection |
 | `codec.go` | Formats and content negotiation |
-| `params.go` | Copies pattern parameters to a request |
 | `error.go` | Errors and their statuses |
 | `server.go` | Adds the handlers to a server |
 
@@ -30,14 +29,14 @@ vRPC connects four libraries and adds as little as possible itself:
 
 1. The format of the response is negotiated.
 2. The body is read and decoded to the request type.
-3. The parameters of the pattern are copied to it.
-4. automapper maps it to the input of the service, and the service is called.
-5. The output is mapped to the response type and encoded.
+3. automapper maps it to the input of the service, and the service is called.
+4. The output is mapped to the response type and encoded.
 
 An error at any step is converted by `ToError`. Panics in a service are recovered by Vapor and answered with status 500.
 
 ## Decisions
 
+- vRPC only handles the body. The path and the query string belong to the request of Vapor.
 - Services are plain functions without vRPC types, so they can be tested and used without it.
 - Unexpected errors are hidden from clients. Only errors that are mapped on purpose are shown.
 - Streaming options are rejected instead of ignored, because Vapor does not support streaming.
