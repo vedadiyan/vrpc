@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/gorilla/websocket v1.5.3
 	github.com/nats-io/nats-server/v2 v2.15.4
-	github.com/nats-io/nats.go v1.55.0
+	github.com/nats-io/nats.go v1.56.0
 	github.com/toon-format/toon-go v1.0.1
 	github.com/vedadiyan/automapper v1.1.0
 	github.com/vedadiyan/protolizer v1.3.0
